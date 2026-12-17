@@ -1,117 +1,203 @@
-import { Metadata } from 'next'
-import Image from 'next/image'
-import { CheckCircle, Award, Users, Clock } from 'lucide-react'
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Award, CheckCircle2, MapPin, ShieldCheck, Users } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
+import { AREAS } from "@/lib/areas";
+import type { ServiceFaq } from "@/lib/services";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ComparisonTable } from "@/components/ComparisonTable";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-    title: 'About PM Painting | Professional Painters Sydney',
-    description: 'Learn about our family legacy, 10+ years of experience, and commitment to quality painting services in Sydney.',
-}
+  title: "About PM Painting | Family-Owned Painters Sydney",
+  description:
+    "Learn about PM Painting (formerly Sydney Gold Star Group): based in Mount Colah, 10+ years of experience, NSW licensed, $20M insured, and committed to a Gold Star finish.",
+  alternates: { canonical: "/about" },
+};
+
+const ABOUT_FAQS: ServiceFaq[] = [
+  {
+    question: "Is PM Painting the same business as Sydney Gold Star Group?",
+    answer:
+      "Yes. PM Painting evolved from Sydney Gold Star Group to reflect our core painting and decorating focus. Same family leadership, same Mount Colah base, and the same Gold Star prep and finish standards.",
+  },
+  {
+    question: "Do you subcontract your core painting work?",
+    answer:
+      "No. Our core residential, commercial, and strata painting is carried out by our experienced, personally invested in-house crew so preparation quality and cleanliness never drop.",
+  },
+  {
+    question: "What areas do you cover from Mount Colah?",
+    answer:
+      "We service all eight regions between Greater Sydney and the Central Coast—including the North Shore, Northern Beaches, Eastern Suburbs, Inner West, Hills District, Western Sydney, Sydney CBD, and Gosford/Terrigal/Wyong.",
+  },
+];
 
 export default function AboutPage() {
-    return (
-        <div className="bg-white">
-            {/* Hero Section */}
-            <div className="bg-navy-900 text-white py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Story & Values</h1>
-                    <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                        More than just painters. We are a family of craftsmen dedicated to transforming your world.
-                    </p>
-                </div>
-            </div>
-
-            {/* Brand Story */}
-            <div className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row gap-12 items-center">
-                    <div className="w-full md:w-1/2 relative h-[500px] bg-gray-100 rounded-2xl overflow-hidden shadow-xl">
-                        {/* Use gallery image placeholder, ideally about-us.jpg */}
-                        <div className="absolute inset-0 bg-navy-100 flex items-center justify-center text-navy-300">
-                            <Image
-                                src="/images/Gallery/project1.jpg" // Fallback to a project image if specific about image missing
-                                alt="PM Painting Team"
-                                width={800}
-                                height={800}
-                                className="object-cover w-full h-full"
-                            />
-                        </div>
-                    </div>
-                    <div className="w-full md:w-1/2 space-y-6">
-                        <h2 className="text-3xl font-bold text-navy-900">A Gold Star Finish, Every Time.</h2>
-                        <div className="w-20 h-1 bg-gold-500 rounded-full"></div>
-
-                        <div className="prose prose-lg text-gray-600 leading-relaxed space-y-4">
-                            <p>
-                                At PM Painting, <strong>Painting and Decoration</strong> is more than a trade—it’s a family legacy.
-                                Founded on the principles of honesty, precision, and hard work, we have grown from a local
-                                father-and-son team into one of Sydney’s most trusted painting groups.
-                            </p>
-                            <p>
-                                We understand that inviting a tradesperson into your home requires trust. That is why we treat
-                                every property as if it were our own—covering furniture, preparing surfaces meticulously,
-                                and leaving your space spotless.
-                            </p>
-                            <p>
-                                Whether it's a single bedroom or a commercial strata complex, from Sydney to the Central Coast (and everywhere in between),
-                                our promise remains the same: a Gold Star finish, every time.
-                            </p>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4 mt-8">
-                            <div className="flex items-center gap-3">
-                                <div className="bg-navy-50 p-2 rounded-full text-navy-900"><Award className="w-5 h-5" /></div>
-                                <span className="font-semibold text-gray-800">Family Owned</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <div className="bg-navy-50 p-2 rounded-full text-navy-900"><Users className="w-5 h-5" /></div>
-                                <span className="font-semibold text-gray-800">Trusted Team</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* NEW SEO SECTION FOR ABOUT (Requested "Take this to about page") */}
-            <div className="bg-white py-16 border-t border-gray-100">
-                <div className="max-w-4xl mx-auto px-4 text-center">
-                    <h2 className="text-3xl font-bold text-navy-900 mb-8">Our Painting & Decoration Process</h2>
-                    <div className="space-y-6 text-gray-600 leading-relaxed text-lg text-left">
-                        <p>
-                            We are proud to be the premier <strong>painters near you</strong> in Sydney and the Central Coast. Our detailed process ensures every project meets the highest standards of durability and aesthetics.
-                        </p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            <li><strong>Preparation:</strong> The most critical step. We wash, sand, and prime surfaces to ensure perfect adhesion.</li>
-                            <li><strong>Decoration:</strong> Beyond just paint, we offer colour consulting and decoration advice to enhance your property's value.</li>
-                            <li><strong>Execution:</strong> Using premium paints and tools, we apply coatings efficiently and cleanly.</li>
-                        </ul>
-                        <p>
-                            From <strong>Sydney</strong> to the <strong>Central Coast</strong>, including all suburbs along the way, our licensed team is ready to deliver excellence.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            {/* Team Section */}
-            <div className="bg-gray-50 py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 className="text-3xl font-bold text-navy-900 mb-4">Meet The Team</h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto mb-12">
-                        Our team of qualified professionals brings passion and expertise to every stroke.
-                    </p>
-
-                    <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-3xl mx-auto">
-                        <div className="flex flex-col items-center">
-                            <div className="w-24 h-24 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
-                                <Users className="w-10 h-10" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-navy-900">Over 10 Years of Combined Experience</h3>
-                            <p className="text-gray-600 mt-4 leading-relaxed">
-                                Our team consists of fully licensed and insured painters and decorators who have honed their craft over a decade.
-                                We don't use subcontractors for our core work—you get the Gold Star team payment, personally invested in your project's success.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  return (
+    <div className="bg-white min-h-screen">
+      {/* Hero */}
+      <section className="bg-navy-900 text-white py-14 md:py-20 border-b-4 border-gold-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "About", href: "/about" },
+            ]}
+          />
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white max-w-3xl">
+            Family-Owned Craftsmanship. A Gold Star Finish, Every Time.
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+            Formerly {BUSINESS.formerName}, PM Painting brings over a decade of honest,
+            licensed painting and decorating across Sydney and the Central Coast.
+          </p>
         </div>
-    )
+      </section>
+
+      {/* Story Section */}
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-slate-100">
+            <Image
+              src="/images/optimized/interior-stairwell.webp"
+              alt="Clean freshly painted Sydney home interior and stairwell by PM Painting"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+
+          <div className="lg:col-span-6 space-y-5">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">
+              Our Story
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-900">
+              Built on Prep, Precision &amp; Respect for Your Home
+            </h2>
+            <p className="text-slate-600 text-lg leading-relaxed">
+              At PM Painting, painting and decorating is more than a trade—it&apos;s a family
+              legacy. Founded on honesty, careful workmanship, and pride in every cut-in line,
+              we grew from a local father-and-son crew into a trusted team servicing homes,
+              strata committees, and businesses from Sydney to the Central Coast.
+            </p>
+            <p className="text-slate-600 text-lg leading-relaxed">
+              We know inviting tradespeople into your home or workplace requires real trust.
+              That&apos;s why we protect floors and furniture properly, stick to agreed schedules,
+              apply full undiluted Dulux and Taubmans coats, and leave every space spotless.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {[
+                { icon: Award, text: "Family Owned & Operated" },
+                { icon: Users, text: "No Unvetted Subcontractors" },
+                { icon: ShieldCheck, text: `${BUSINESS.publicLiabilityCoverage} Public Liability` },
+                { icon: MapPin, text: `Based in ${BUSINESS.baseSuburb}, NSW` },
+              ].map((item) => (
+                <div
+                  key={item.text}
+                  className="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm font-semibold text-navy-900"
+                >
+                  <item.icon className="w-5 h-5 text-gold-600 flex-shrink-0" />
+                  <span>{item.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Entity / Authority Facts Box for AI Search & Homeowners */}
+      <section className="py-14 bg-navy-50/80 border-y border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-navy-900 text-center">
+            PM Painting Credentials at a Glance
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                label: "Business Identity",
+                value: `${BUSINESS.legalDisplayName} (formerly ${BUSINESS.formerName})`,
+              },
+              {
+                label: "Licensing",
+                value: BUSINESS.nswLicenceNumber
+                  ? `NSW Fair Trading Lic. #${BUSINESS.nswLicenceNumber}`
+                  : "NSW Fair Trading Licensed Contractor",
+              },
+              {
+                label: "Insurance Coverage",
+                value: `${BUSINESS.publicLiabilityCoverage} Public Liability Insurance`,
+              },
+              {
+                label: "Approved Paint Brands",
+                value: "Dulux & Taubmans Trade Systems",
+              },
+              {
+                label: "Warranty Protection",
+                value: BUSINESS.warrantySummary,
+              },
+              {
+                label: "Quote Standard",
+                value: `${BUSINESS.credentials.freeQuotes} — ${BUSINESS.credentials.quoteTurnaround}`,
+              },
+            ].map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-xl bg-white border border-slate-200 p-5 shadow-sm"
+              >
+                <div className="text-xs font-bold uppercase tracking-wider text-gold-700 mb-1">
+                  {fact.label}
+                </div>
+                <div className="font-semibold text-navy-900 text-sm leading-relaxed">
+                  {fact.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center pt-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-600 mb-3">
+              Regions We Service
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {AREAS.map((area) => (
+                <Link
+                  key={area.slug}
+                  href={`/areas/${area.slug}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-navy-900 hover:border-gold-400 hover:bg-gold-50 transition-colors"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gold-600" />
+                  {area.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ComparisonTable />
+      <FaqAccordion faqs={ABOUT_FAQS} />
+
+      <section className="py-16 bg-navy-900 text-center text-white">
+        <div className="max-w-3xl mx-auto px-4 space-y-5">
+          <h2 className="text-3xl font-bold text-white">
+            Want to Meet Us on Site?
+          </h2>
+          <p className="text-gray-300">
+            Book a free walk-through quote with zero obligation—we&apos;ll send a detailed
+            fixed price within 24 hours.
+          </p>
+          <Link
+            href="/contact#quote-estimator"
+            className={buttonVariants({ variant: "gold", size: "lg" })}
+          >
+            Book Free On-Site Quote <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
 }

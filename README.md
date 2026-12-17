@@ -1,55 +1,47 @@
 # PM Painting Website
 
-A high-performance, SEO-optimized website for PM Painting, built with Next.js 14 and Tailwind CSS.
+High-converting, Local-SEO & GEO-optimized website for **PM Painting** (`https://pmpainting.com.au`), servicing Sydney Metro to the Central Coast, NSW.
 
-## 🚀 Tech Stack
+## Tech Stack
+- **Framework:** Next.js 15 (App Router, SSG + Server Actions)
+- **UI:** React 19, TypeScript, Tailwind CSS 3.4, Lucide Icons
+- **Images:** Sharp pre-optimized WebP/AVIF pipeline + Next.js Image Optimization
+- **Database:** SQLite (`better-sqlite3`) preserving leads across restarts (`CREATE TABLE IF NOT EXISTS`)
 
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Language:** TypeScript
-- **Deployment:** Render (recommended)
+## Quick Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Optional — regenerate optimized WebP/AVIF assets & before/after split:
+   ```bash
+   npm run optimize-images
+   ```
+3. Configure `.env.local` (see `.env.example`) to enable `/admin`:
+   ```env
+   ADMIN_USERNAME=your-admin-user
+   ADMIN_PASSWORD=your-strong-password
+   ADMIN_SESSION_SECRET=random-string-at-least-32-characters
+   ```
+4. Run locally:
+   ```bash
+   npm run dev
+   ```
+5. Build & start for production (e.g. Render Web Service):
+   ```bash
+   npm run build
+   npm start
+   ```
 
-## 🛠️ Getting Started
+## Before Going Live — Editable Business Config
+Update these single-source files when real details are ready:
+- **`lib/business.ts`**: Add your NSW Fair Trading Contractor Licence number (`nswLicenceNumber`), ABN, social links, or adjust credential badges.
+- **`lib/reviews.ts`**: Replace the sample preview reviews with real reviews from your Google Business Profile (`https://share.google/ZW7Sw6fBXLcR2zc4a`), then flip `hasVerifiedReviews: true` to emit `aggregateRating` JSON-LD schema.
+- **`public/images/optimized/`**: Replace the showcase visuals (`exterior-north-shore`, `roof-restoration`, `timber-deck`) with real job photographs whenever available, and remove `isVisualConcept: true` in `lib/gallery.ts`.
 
-1.  **Clone the repository** (if you haven't already):
-    ```bash
-    git clone <your-repo-url>
-    cd SydneyGS_V2
-    ```
-
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-
-4.  **Open your browser:**
-    Navigate to [http://localhost:3000](http://localhost:3000) to see the site.
-
-## 📂 Project Structure
-
-- **`/app`**: Contains all pages and the global layout (Next.js App Router).
-    - `page.tsx`: The Homepage / Landing page.
-    - `layout.tsx`: Global layout (Navbar, Footer, SEO).
-- **`/components`**: Reusable UI components (Navbar, Footer, Buttons, etc.).
-- **`/public/images`**: Static assets (Logos, Gallery images).
-- **`tailwind.config.ts`**: Custom configuration for the "Navy, White, Gold" color palette.
-
-## 🚀 Deployment (Render)
-
-1.  Push your code to GitHub.
-2.  Connect your repository to Render using the "Web Service" option.
-3.  **Build Command:** `npm run build`
-4.  **Start Command:** `npm start`
-5.  **Environment Variables:** Verify any `.env` variables if needed (none required for basic static functionality).
-
-## 🎨 Design System
-
-- **Primary Color:** Navy (`bg-navy-900`) - Trust & Authority
-- **Accent Color:** Gold (`text-gold-400`) - Quality & Premium Finish
-- **Layout:** Mobile-first, responsive design with smooth gradients.
+## Key SEO & GEO Endpoints
+- `/sitemap.xml` — Dynamic sitemap covering core, service, area & guide pages
+- `/robots.txt` — Allows search & AI crawlers; disallows `/admin`
+- `/llms.txt` — Structured factual entity summary for AI crawlers
+- `/services/*` — 5 dedicated service pages (`301` redirects from legacy slugs)
+- `/areas/*` — 8 unique NSW regional landing pages

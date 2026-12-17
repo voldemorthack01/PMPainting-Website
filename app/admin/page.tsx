@@ -1,68 +1,78 @@
-'use client'
+"use client";
 
-import { useFormState } from 'react-dom'
-import { loginAction } from '@/app/actions'
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
+import { useActionState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { loginAction, type FormActionState } from "@/app/actions";
+import { Button } from "@/components/ui/button";
 
-const initialState = {
-    success: false,
-    message: ''
-}
+const initialState: FormActionState = {
+  success: false,
+  message: "",
+};
 
 export default function AdminLoginPage() {
-    const [state, formAction] = useFormState(loginAction, initialState)
-    const router = useRouter()
+  const [state, formAction, isPending] = useActionState(
+    loginAction,
+    initialState
+  );
+  const router = useRouter();
 
-    useEffect(() => {
-        if (state.success) {
-            router.push('/admin/dashboard')
-        }
-    }, [state.success, router])
+  useEffect(() => {
+    if (state.success) {
+      router.push("/admin/dashboard");
+    }
+  }, [state.success, router]);
 
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
-                <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-navy-900">Admin Login</h1>
-                    <p className="text-gray-500 mt-2">Enter credentials to access dashboard</p>
-                </div>
-
-                <form action={formAction} className="space-y-6">
-                    <div className="space-y-2">
-                        <label htmlFor="username" className="text-sm font-medium text-gray-700">Username</label>
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            required
-                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-                        />
-                    </div>
-
-                    <div className="space-y-2">
-                        <label htmlFor="password" className="text-sm font-medium text-gray-700">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-                        />
-                    </div>
-
-                    {state.message && (
-                        <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg text-center font-medium">
-                            {state.message}
-                        </div>
-                    )}
-
-                    <Button type="submit" className="w-full bg-navy-900 text-white hover:bg-navy-800">
-                        Login
-                    </Button>
-                </form>
-            </div>
+  return (
+    <div className="min-h-[75vh] flex items-center justify-center bg-slate-50 px-4 py-16">
+      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200">
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-bold text-navy-900">Admin Login</h1>
+          <p className="text-slate-500 text-sm mt-2">
+            Sign in to view PM Painting quote requests.
+          </p>
         </div>
-    )
+
+        <form action={formAction} className="space-y-5">
+          <div className="space-y-1.5">
+            <label htmlFor="username" className="text-sm font-semibold text-navy-900">
+              Username
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              autoComplete="username"
+              className="flex h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-navy-900 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/30"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="password" className="text-sm font-semibold text-navy-900">
+              Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autoComplete="current-password"
+              className="flex h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-navy-900 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/30"
+            />
+          </div>
+
+          {state.message && (
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 text-sm p-3 rounded-lg text-center font-medium">
+              {state.message}
+            </div>
+          )}
+
+          <Button type="submit" disabled={isPending} className="w-full" size="lg">
+            {isPending ? "Signing in..." : "Login"}
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
 }

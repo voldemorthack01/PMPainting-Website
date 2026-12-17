@@ -1,92 +1,233 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Menu, X, Paintbrush } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
 import Image from "next/image";
+import { useState } from "react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
+import { SERVICES } from "@/lib/services";
+import { AREAS } from "@/lib/areas";
+import { buttonVariants } from "@/components/ui/button";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-    // Simplified navigation
-    const links = [
-        { name: "Home", href: "/" },
-        { name: "Services", href: "/services" },
-        { name: "Gallery", href: "/gallery" },
-        { name: "About", href: "/about" },
-        { name: "Blog", href: "/blog" },
-        { name: "Contact", href: "/contact" },
-    ];
+  return (
+    <header className="bg-navy-900/95 backdrop-blur-md border-b border-navy-700/80 sticky top-0 z-50">
+      <nav
+        aria-label="Main navigation"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex justify-between items-center h-20">
+          {/* Logo with correct horizontal aspect ratio (461×176) */}
+          <Link
+            href="/"
+            className="flex-shrink-0 flex items-center gap-3 group"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="relative h-11 w-[115px] transition-transform group-hover:scale-105">
+              <Image
+                src="/images/optimized/logo-v4.webp"
+                alt="PM Painting Logo"
+                fill
+                sizes="115px"
+                priority
+                className="object-contain"
+              />
+            </div>
+            <div className="hidden sm:flex flex-col leading-tight">
+              <span className="font-extrabold text-lg text-gold-400 tracking-wide">
+                PM PAINTING
+              </span>
+              <span className="text-[10px] text-gray-300 font-semibold tracking-[0.2em] uppercase">
+                {BUSINESS.tagline}
+              </span>
+            </div>
+          </Link>
 
-    return (
-        <nav className="bg-navy-900/95 backdrop-blur-md border-b border-navy-700 sticky top-0 z-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between h-20">
-                    <div className="flex items-center">
-                        <Link href="/" className="flex-shrink-0 flex items-center group">
-                            {/* Logo Placeholder */}
-                            <div className="relative h-20 w-20 mr-5 transition-transform group-hover:scale-105">
-                                <Image src="/images/Logos/Logo-V4.png" alt="PM Painting Logo" fill className="object-contain" />
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="font-bold text-xl text-gold-400 tracking-tight transition-colors">PM PAINTING</span>
-                                <span className="text-[10px] text-gray-400 font-bold tracking-[0.2em] uppercase">PAINT. MAINTAIN.</span>
-                            </div>
-                        </Link>
-                    </div>
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-6">
+            <Link
+              href="/"
+              className="text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide transition-colors"
+            >
+              Home
+            </Link>
 
-                    {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
-                        {links.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className="text-gray-300 hover:text-gold-400 px-3 py-2 rounded-md text-sm font-semibold transition-colors uppercase tracking-wide"
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                        <a href="tel:0493332306">
-                            <Button className="ml-4 flex gap-2 bg-gold-400 text-navy-900 hover:bg-gold-500 font-bold border-2 border-gold-400 hover:border-gold-500">
-                                <Phone className="w-4 h-4" />
-                                0493 332 306
-                            </Button>
-                        </a>
-                    </div>
-
-                    {/* Mobile menu button */}
-                    <div className="flex items-center md:hidden">
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gold-400 hover:text-white hover:bg-navy-800 focus:outline-none"
-                        >
-                            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                        </button>
-                    </div>
+            {/* Services dropdown */}
+            <div className="relative group">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1 text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide py-2 transition-colors"
+              >
+                Services
+                <ChevronDown className="w-4 h-4 opacity-75" aria-hidden="true" />
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-64">
+                <div className="rounded-xl bg-navy-800 border border-navy-700 shadow-2xl p-2 space-y-0.5">
+                  {SERVICES.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      className="block rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-100 hover:bg-navy-700 hover:text-gold-300 transition-colors"
+                    >
+                      {service.shortTitle}
+                    </Link>
+                  ))}
+                  <Link
+                    href="/services"
+                    className="block rounded-lg px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-gold-400 hover:bg-navy-700 border-t border-navy-700 mt-1 pt-2.5"
+                  >
+                    View All Services →
+                  </Link>
                 </div>
+              </div>
             </div>
 
-            {/* Mobile Menu */}
-            {isOpen && (
-                <div className="md:hidden bg-navy-900 border-t border-navy-800">
-                    <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                        {links.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className="text-gray-300 hover:text-gold-400 block px-3 py-2 rounded-md text-base font-medium"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                        <a href="tel:0493332306" className="block w-full mt-4 bg-gold-400 text-navy-900 text-center py-3 font-bold rounded uppercase tracking-wider">
-                            Call Now: 0493 332 306
-                        </a>
-                    </div>
+            {/* Areas dropdown */}
+            <div className="relative group">
+              <Link
+                href="/areas"
+                className="inline-flex items-center gap-1 text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide py-2 transition-colors"
+              >
+                Areas
+                <ChevronDown className="w-4 h-4 opacity-75" aria-hidden="true" />
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-56">
+                <div className="rounded-xl bg-navy-800 border border-navy-700 shadow-2xl p-2 space-y-0.5">
+                  {AREAS.map((area) => (
+                    <Link
+                      key={area.slug}
+                      href={`/areas/${area.slug}`}
+                      className="block rounded-lg px-3.5 py-2 text-sm font-medium text-gray-100 hover:bg-navy-700 hover:text-gold-300 transition-colors"
+                    >
+                      {area.name}
+                    </Link>
+                  ))}
                 </div>
-            )}
-        </nav>
-    );
+              </div>
+            </div>
+
+            <Link
+              href="/gallery"
+              className="text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide transition-colors"
+            >
+              Gallery
+            </Link>
+            <Link
+              href="/about"
+              className="text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide transition-colors"
+            >
+              About
+            </Link>
+            <Link
+              href="/blog"
+              className="text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide transition-colors"
+            >
+              Guides
+            </Link>
+            <Link
+              href="/contact"
+              className="text-gray-200 hover:text-gold-300 text-sm font-semibold uppercase tracking-wide transition-colors"
+            >
+              Contact
+            </Link>
+
+            <TrackedLink
+              href={`tel:${BUSINESS.phoneRaw}`}
+              eventName="click_to_call"
+              eventParams={{ location: "navbar_desktop" }}
+              className={buttonVariants({ variant: "gold", size: "default" })}
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              {BUSINESS.phoneDisplay}
+            </TrackedLink>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <TrackedLink
+              href={`tel:${BUSINESS.phoneRaw}`}
+              eventName="click_to_call"
+              eventParams={{ location: "navbar_mobile_icon" }}
+              aria-label={`Call PM Painting on ${BUSINESS.phoneDisplay}`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gold-400 text-navy-900 font-bold"
+            >
+              <Phone className="w-5 h-5" />
+            </TrackedLink>
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              className="inline-flex items-center justify-center p-2 rounded-lg text-gold-400 hover:text-white hover:bg-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {isOpen && (
+          <div className="lg:hidden border-t border-navy-800 pb-6 pt-3 space-y-4">
+            <div className="flex flex-col space-y-1">
+              {[
+                { name: "Home", href: "/" },
+                { name: "All Services", href: "/services" },
+                { name: "Service Areas", href: "/areas" },
+                { name: "Project Gallery", href: "/gallery" },
+                { name: "About Us", href: "/about" },
+                { name: "Pricing & Guides", href: "/blog" },
+                { name: "Contact & Quotes", href: "/contact" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-gray-100 hover:text-gold-300 hover:bg-navy-800 rounded-lg px-3 py-2.5 text-base font-semibold"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            <div className="border-t border-navy-800 pt-3 px-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">
+                Popular Areas
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 text-sm">
+                {AREAS.map((area) => (
+                  <Link
+                    key={area.slug}
+                    href={`/areas/${area.slug}`}
+                    onClick={() => setIsOpen(false)}
+                    className="text-gray-300 hover:text-gold-300 py-1"
+                  >
+                    {area.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="px-3 pt-1">
+              <TrackedLink
+                href={`tel:${BUSINESS.phoneRaw}`}
+                eventName="click_to_call"
+                eventParams={{ location: "navbar_mobile_drawer" }}
+                className={buttonVariants({
+                  variant: "gold",
+                  size: "lg",
+                  className: "w-full",
+                })}
+              >
+                <Phone className="w-4 h-4" />
+                Call {BUSINESS.phoneDisplay}
+              </TrackedLink>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
 }

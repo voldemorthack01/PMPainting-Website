@@ -1,102 +1,114 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
+import { buildArticleSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Welcome to PM Painting | Painters Upper North Shore & Sydney",
-  description: "Sydney Gold Star Group is now PM Painting. We provide licensed residential, commercial, and strata painting from Hornsby to the Central Coast.",
+  title: "Welcome to PM Painting | Formerly Sydney Gold Star Group",
+  description:
+    "Sydney Gold Star Group is now PM Painting — same Mount Colah family team delivering licensed residential, commercial & strata painting from Sydney to the Central Coast.",
+  alternates: { canonical: "/blog/welcome-to-pm-painting" },
 };
 
-export default function BlogPost() {
+export default function WelcomePostPage() {
   return (
-    <main className="pt-24 pb-16 px-6 bg-white">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <p className="text-gold-500 font-semibold uppercase tracking-wider text-sm mb-2">
-            Company News • January 28, 2026
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-navy-900 mb-4">
-            Welcome to PM Painting – Sydney’s New Standard in Professional Painting
-          </h1>
-        </div>
+    <div className="bg-white min-h-screen">
+      <JsonLd
+        data={buildArticleSchema({
+          title: "Welcome to PM Painting (Formerly Sydney Gold Star Group)",
+          description:
+            "Sydney Gold Star Group rebrands to PM Painting while continuing to service Sydney to the Central Coast from Mount Colah.",
+          slug: "/blog/welcome-to-pm-painting",
+          datePublished: "2026-01-28",
+        })}
+      />
 
-        {/* Content Body */}
-        <div className="prose prose-lg text-slate-600">
-          <h2 className="text-xl font-bold text-navy-900 mt-8 mb-4">Same Gold Star Quality. A Fresh New Name.</h2>
-          <p className="mb-4">
-            For years, we have served the Sydney community under the name <strong>Sydney Gold Star Group</strong>, building a reputation for reliability, precision, and high-quality finishes. Today, we are proud to announce our evolution.
-          </p>
-          <p className="mb-4 text-lg font-medium text-navy-800">
-            Welcome to PM Painting.
-          </p>
-          <p className="mb-4">
-            While our name has changed to better reflect our core expertise, our commitment remains exactly the same: providing top-tier residential, commercial, and strata painting services across <strong>Greater Sydney</strong> and the <strong>Central Coast</strong>.
-          </p>
-
-          <h2 className="text-xl font-bold text-navy-900 mt-8 mb-4">Proudly Local to the Upper North Shore</h2>
-          <p className="mb-4">
-            Based in <strong>Mount Colah</strong>, we understand the unique needs of Sydney homes. Whether it’s protecting timber weatherboards from the Australian sun in <strong>Hornsby</strong> or refreshing a modern apartment complex in <strong>Chatswood</strong>, we know which paints and techniques stand the test of time in our climate.
-          </p>
-          <p className="mb-4">
-            We are not just contractors; we are your locals. Being local means we turn up on time, we respect your property, and we are just a phone call away for post-job support.
-          </p>
-
-          <h2 className="text-xl font-bold text-navy-900 mt-8 mb-4">What We Do Best</h2>
-          <p className="mb-4">
-            We specialize in transforming properties with a focus on durability and aesthetics.
-          </p>
-          <ul className="list-disc pl-6 space-y-2 mb-6">
-            <li>
-              <Link href="/services/residential-painting" className="text-navy-700 font-semibold hover:text-gold-500 underline decoration-gold-400/50">Residential Repaints</Link>: From single-room refreshes to full exterior makeovers.
-            </li>
-            <li>
-              <Link href="/services/commercial-painting" className="text-navy-700 font-semibold hover:text-gold-500 underline decoration-gold-400/50">Licensed Strata Painting</Link>: We work directly with Body Corporates and Strata Managers to handle large-scale maintenance with minimal disruption to residents.
-            </li>
-            <li>
-              <Link href="/services/commercial-painting" className="text-navy-700 font-semibold hover:text-gold-500 underline decoration-gold-400/50">Commercial Projects</Link>: Offices, retail spaces, and industrial sites requiring heavy-duty coatings.
-            </li>
-            <li>
-              <Link href="/services/roof-painting" className="text-navy-700 font-semibold hover:text-gold-500 underline decoration-gold-400/50">Deck & Roof Restoration</Link>: Extending the life of your outdoor areas.
-            </li>
-          </ul>
-
-          <h2 className="text-xl font-bold text-navy-900 mt-8 mb-4">Serving Sydney to the Central Coast</h2>
-          <p className="mb-4">
-            One of the most common questions we get is, "Do you come to my area?" The answer is almost always yes. Our team covers a massive footprint, bridging the gap between the city and the coast. We regularly service:
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-gold-400">
-                <span className="block font-bold text-navy-900">Upper North Shore & Hornsby</span>
-                <span className="text-sm">Wahroonga, Turramurra, Pymble, Hornsby, Mount Colah & Berowra.</span>
-            </div>
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-gold-400">
-                <span className="block font-bold text-navy-900">The Central Coast</span>
-                <span className="text-sm">Gosford, Woy Woy, Terrigal, Erina, Umina Beach & Wyong.</span>
-            </div>
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-gold-400">
-                <span className="block font-bold text-navy-900">Western Sydney & The Hills</span>
-                <span className="text-sm">Parramatta, Castle Hill, Kellyville, Penrith, Blacktown & Bella Vista.</span>
-            </div>
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-gold-400">
-                <span className="block font-bold text-navy-900">Inner West & Sydney City</span>
-                <span className="text-sm">Strathfield, Burwood, Drummoyne, Balmain, Glebe & Sydney CBD.</span>
-            </div>
-          </div>
-
-          <h2 className="text-xl font-bold text-navy-900 mt-10 mb-4">Ready to Start Your Project?</h2>
-          <p className="mb-6">
-            We are offering free, no-obligation quotes to celebrate the launch of our new website. Whether you are looking to increase your property value before selling or just want a fresh look for the new year, let’s chat.
-          </p>
-
-          <Link 
-            href="/contact" 
-            className="inline-block bg-navy-900 text-white font-semibold px-8 py-3 rounded-md hover:bg-gold-500 transition-colors"
+      <div className="bg-navy-900 py-14 pb-24 text-white border-b-4 border-gold-400">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Guides", href: "/blog" },
+              { name: "Welcome to PM Painting", href: "/blog/welcome-to-pm-painting" },
+            ]}
+          />
+          <Link
+            href="/blog"
+            className="inline-flex items-center text-gold-300 hover:text-white transition-colors text-sm font-semibold"
           >
-            Get a Free Quote
+            <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Guides
           </Link>
         </div>
       </div>
-    </main>
+
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 pb-16">
+        <div className="bg-white rounded-2xl p-7 sm:p-12 shadow-xl border border-slate-200 space-y-8">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-500 border-b border-slate-200 pb-6">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-gold-600" /> Jan 28, 2026
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <User className="w-4 h-4 text-gold-600" /> PM Painting Team
+            </span>
+            <span className="px-3 py-1 bg-gold-50 border border-gold-200 text-gold-800 rounded-full font-bold text-xs uppercase tracking-wider">
+              Announcement
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 leading-tight">
+            Welcome to PM Painting — Same Gold Star Quality, Focused Name
+          </h1>
+
+          <div className="space-y-6 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p>
+              For years, local homeowners, strata managers, and businesses knew us as{" "}
+              <strong>Sydney Gold Star Group</strong>. Today, we operate under{" "}
+              <strong>PM Painting</strong>—a clearer name reflecting our dedicated painting,
+              decorating, and protective coatings craft.
+            </p>
+            <p>
+              Based in <strong>Mount Colah (NSW 2079)</strong>, the same family leadership,
+              standards, and contact email (<code>info@sydneygs.com</code>) continue serving
+              every suburb from Greater Sydney to the Central Coast.
+            </p>
+
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <Link href="/services/residential-painting" className="font-semibold text-navy-900 underline hover:text-gold-600">
+                  Residential Interior &amp; Exterior Repaints
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/commercial-strata-painting" className="font-semibold text-navy-900 underline hover:text-gold-600">
+                  Commercial &amp; Strata Painting
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/deck-roof-restoration" className="font-semibold text-navy-900 underline hover:text-gold-600">
+                  Roof &amp; Deck Protective Coatings
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/colour-consultation" className="font-semibold text-navy-900 underline hover:text-gold-600">
+                  Colour Consultation
+                </Link>
+              </li>
+            </ul>
+
+            <div className="pt-2">
+              <Link
+                href="/contact#quote-estimator"
+                className={buttonVariants({ variant: "gold", size: "lg" })}
+              >
+                Get a Free Quote <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }

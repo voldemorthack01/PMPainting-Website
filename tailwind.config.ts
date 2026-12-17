@@ -3,34 +3,48 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   darkMode: ["class"],
   content: [
-    "./src/**/*.{ts,tsx}", // <--- IMPORTANT: Looks inside src folder
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       colors: {
-        // --- CUSTOM BRAND COLORS ---
         navy: {
-          900: "#0a192f", // Deep Navy (Backgrounds)
-          800: "#112240", // Lighter Navy (Cards)
-          700: "#233554", // Navy Borders
+          DEFAULT: "#0a192f",
+          50: "#f0f4f9",
+          100: "#dbe4f0",
+          200: "#b8cae2",
+          300: "#8aa5cc",
+          400: "#5a7db0",
+          500: "#375b91",
+          600: "#264473",
+          700: "#233554",
+          800: "#112240",
+          900: "#0a192f",
+          950: "#06101f",
         },
         gold: {
-          400: "#d4af37", // Metallic Gold (Accents)
-          500: "#b4941f", // Darker Gold (Hover)
+          DEFAULT: "#d4af37",
+          50: "#fcf8e8",
+          100: "#f7ecc5",
+          200: "#efda8d",
+          300: "#e4c254",
+          400: "#d4af37",
+          500: "#b4941f",
+          600: "#917315",
+          700: "#715713",
+          800: "#5b4514",
+          900: "#4b3814",
         },
-        ice: "#e6f1ff", // Your custom light blue (Renamed from 'white')
-
-        // --- UI COMPONENT VARIABLES (Do not touch) ---
+        ice: "#e6f1ff",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -71,11 +85,20 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        // Ensures the font loads correctly
-        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui"],
+        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 0.35s ease-out both",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")], // Keep this for animations
+  plugins: [require("tailwindcss-animate")],
 };
+
 export default config;

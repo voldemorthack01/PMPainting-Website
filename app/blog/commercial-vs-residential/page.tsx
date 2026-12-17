@@ -1,88 +1,127 @@
-import { Metadata } from 'next';
-import Link from 'next/link';
-import { Calendar, User, ArrowLeft, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
+import { buildArticleSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-    title: "Commercial vs Residential Painting - Differences Explained | PM Painting",
-    description: "Understand the key differences between residential and commercial strata painting in Sydney. Learn about equipment, materials, and scheduling.",
+  title: "Commercial vs Residential Painting: Key Differences",
+  description:
+    "Understand the differences between residential house painting and commercial strata painting in Sydney — coatings, SWMS compliance, access gear & scheduling.",
+  alternates: { canonical: "/blog/commercial-vs-residential" },
 };
 
 export default function CommercialVsResidentialPage() {
-    return (
-        <div className="bg-white min-h-screen">
-            <div className="bg-navy-900 py-16 text-white">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-6">
-                        <Link href="/blog" className="inline-flex items-center text-gold-400 hover:text-white transition-colors text-sm font-medium">
-                            <ArrowLeft className="w-4 h-4 mr-2" /> Back to Blog
-                        </Link>
-                    </div>
-                </div>
+  return (
+    <div className="bg-white min-h-screen">
+      <JsonLd
+        data={buildArticleSchema({
+          title: "Commercial vs Residential Painting: What's the Difference?",
+          description:
+            "Key differences in materials, access equipment, WHS/SWMS compliance, and scheduling.",
+          slug: "/blog/commercial-vs-residential",
+          datePublished: "2026-01-20",
+        })}
+      />
+
+      <div className="bg-navy-900 py-14 pb-24 text-white border-b-4 border-gold-400">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Guides", href: "/blog" },
+              { name: "Commercial vs Residential", href: "/blog/commercial-vs-residential" },
+            ]}
+          />
+          <Link
+            href="/blog"
+            className="inline-flex items-center text-gold-300 hover:text-white transition-colors text-sm font-semibold"
+          >
+            <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Guides
+          </Link>
+        </div>
+      </div>
+
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 pb-16">
+        <div className="bg-white rounded-2xl p-7 sm:p-12 shadow-xl border border-slate-200 space-y-8">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-500 border-b border-slate-200 pb-6">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-gold-600" /> Jan 20, 2026
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <User className="w-4 h-4 text-gold-600" /> PM Painting Team
+            </span>
+            <span className="px-3 py-1 bg-navy-50 text-navy-900 rounded-full font-bold text-xs uppercase tracking-wider">
+              Guide
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 leading-tight">
+            Commercial vs Residential Painting: What&apos;s the Difference?
+          </h1>
+
+          <div className="space-y-7 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p>
+              Both require crisp workmanship, yet residential homes and commercial or strata
+              properties differ significantly in compliance paperwork, access equipment, paint
+              formulations, and scheduling.
+            </p>
+
+            <div>
+              <h2 className="text-2xl font-bold text-navy-900 mb-3">
+                1. Compliance, SWMS &amp; Access
+              </h2>
+              <p>
+                <strong>Commercial &amp; strata sites</strong> require Safe Work Method
+                Statements (SWMS), $20M Public Liability Certificates of Currency, resident
+                access notices, and often compliant scaffolding or boom lifts.
+              </p>
             </div>
 
-            <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 -mt-20">
-                <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl border border-gray-100">
-                    <div className="flex flex-wrap items-center gap-6 text-sm text-gray-500 mb-8 border-b border-gray-100 pb-8">
-                        <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-gold-500" /> Jan 20, 2026</span>
-                        <span className="flex items-center gap-2"><User className="w-4 h-4 text-gold-500" /> Gold Star Team</span>
-                        <span className="px-3 py-1 bg-navy-50 text-navy-900 rounded-full font-medium text-xs uppercase tracking-wide">Guide</span>
-                    </div>
+            <div>
+              <h2 className="text-2xl font-bold text-navy-900 mb-3">
+                2. Coating Selection
+              </h2>
+              <ul className="list-disc pl-5 space-y-2">
+                <li>
+                  <strong>Residential:</strong> Prioritises low-VOC indoor air quality,
+                  washability (Dulux Wash&amp;Wear), and refined colour undertones.
+                </li>
+                <li>
+                  <strong>Commercial &amp; Strata:</strong> Adds high-traffic scuff
+                  resistance, anti-graffiti barriers, epoxy coatings, and heavy UV masonry
+                  membranes.
+                </li>
+              </ul>
+            </div>
 
-                    <h1 className="text-3xl md:text-5xl font-bold text-navy-900 mb-8 leading-tight">
-                        Commercial vs Residential Painting: What&apos;s the Difference?
-                    </h1>
+            <div>
+              <h2 className="text-2xl font-bold text-navy-900 mb-3">
+                3. Scheduling &amp; Zero Downtime
+              </h2>
+              <p>
+                Homes are typically painted during standard weekday hours. For offices,
+                retail stores, and medical clinics, we regularly schedule evening or weekend
+                shifts so trading never pauses.
+              </p>
+            </div>
 
-                    <div className="space-y-8 text-lg text-gray-600 leading-relaxed font-normal">
-                        <p>
-                            Many clients ask if we handle large strata jobs. The answer is yes. While both involve applying paint to surfaces, <strong>residential</strong> and <strong>commercial painting</strong> differ significantly in scale, execution, and materials. Here is how they differ.
-                        </p>
-
-                        <div>
-                            <h2 className="text-2xl font-bold text-navy-900 mb-4">1. Scale & Equipment</h2>
-                            <p>
-                                <strong>Residential painting</strong> is about detail, precision, and protection of your personal belongings. We focus on covering furniture, taping edges, and ensuring a showroom finish in your living room.
-                            </p>
-                            <p className="mt-2">
-                                <strong>Commercial painting</strong> often requires heavy-duty equipment. For strata complexes or office buildings, we utilize boom lifts, scaffolding, and industrial spray guns to cover large surface areas efficiently and safely.
-                            </p>
-                        </div>
-
-                        <div>
-                            <h2 className="text-2xl font-bold text-navy-900 mb-4">2. Materials Used</h2>
-                            <p>
-                                We use different paint systems depending on the environment.
-                            </p>
-                            <ul className="list-disc pl-5 mt-2 space-y-2">
-                                <li><strong>Residential:</strong> Focuses on aesthetics, low-VOC (smell), and washability. We use premium products like Dulux Wash&Wear to handle family life.</li>
-                                <li><strong>Commercial:</strong> Coatings need to be tougher. We use industrial-grade paints designed for high traffic, impact resistance, and extreme UV exposure.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h2 className="text-2xl font-bold text-navy-900 mb-4">3. Scheduling & Flexibility</h2>
-                            <p>
-                                We paint houses during the day to suit your lifestyle. However, for <strong>commercial projects</strong>, we understand that business continuity is key. We often schedule work during evenings or weekends to ensure we don't disrupt your operations or customers.
-                            </p>
-                        </div>
-
-                        <div className="bg-navy-50 p-6 rounded-xl border-l-4 border-navy-900">
-                            <p className="font-medium text-navy-900">
-                                Whether it's a home in Hornsby or an office in Parramatta, PM Painting has the specific team for the job.
-                            </p>
-                            <div className="mt-4">
-                                <Link href="/contact" className="text-gold-600 font-bold hover:underline inline-flex items-center">
-                                    Get a quote today <ArrowRight className="w-4 h-4 ml-1" />
-                                </Link>
-                            </div>
-                        </div>
-
-                        <p className="text-sm text-gray-500 pt-4">
-                            check out our <Link href="/blog/welcome-to-pm-painting" className="text-navy-900 underline">introduction post</Link> for more about our rebrand.
-                        </p>
-                    </div>
-                </div>
-            </article>
+            <div className="rounded-xl bg-navy-50 border-l-4 border-navy-900 p-6 space-y-3">
+              <p className="font-semibold text-navy-900">
+                Need a strata tender or after-hours office quote between Sydney CBD and
+                Gosford?
+              </p>
+              <Link
+                href="/services/commercial-strata-painting"
+                className="inline-flex items-center gap-1.5 font-bold text-gold-700 hover:underline"
+              >
+                Explore Commercial &amp; Strata Painting <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </div>
-    );
+      </article>
+    </div>
+  );
 }
